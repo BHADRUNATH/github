@@ -1,11 +1,9 @@
-#define INC_STM32F446XX_H_
-#define INC_STM32F446XX_H_
+#ifndef STM32F401_REGS_H
+#define STM32F401_REGS_H
 
 #include <stdint.h>
 
-/* ============================================================================
- * 1. Common Types & Bit Manipulation Macros
- * ========================================================================== */
+// basic types / macros - don't touch
 #define __IO volatile
 
 typedef enum {
@@ -25,9 +23,7 @@ typedef enum {
 #define MODIFY_REG(REG, CLEARMASK, SETMASK) \
     WRITE_REG((REG), ((REG) & (~(CLEARMASK))) | (SETMASK))
 
-/* ============================================================================
- * 2. Memory Map Base Addresses (RM0368)
- * ========================================================================== */
+// memory map stuff from RM0368 (double check offsets if things break)
 #define PERIPH_BASE           0x40000000UL
 #define APB1PERIPH_BASE       (PERIPH_BASE + 0x00000000UL)
 #define APB2PERIPH_BASE       (PERIPH_BASE + 0x00010000UL)
@@ -49,61 +45,52 @@ typedef enum {
 #define SYSCFG_BASE           (APB2PERIPH_BASE + 0x3800UL)
 #define EXTI_BASE             (APB2PERIPH_BASE + 0x3C00UL)
 
-/* ============================================================================
- * 3. Peripheral Register Structures
- * ========================================================================== */
+// Bit masks for clocks (TODO: add rest of them later when needed)
+#define RCC_AHB1ENR_GPIOAEN   (1UL << 0)
+#define RCC_AHB1ENR_GPIOBEN   (1UL << 1)
+#define RCC_AHB1ENR_GPIOCEN   (1UL << 2)
+
+#define RCC_APB1ENR_TIM2EN    (1UL << 0)
+#define RCC_APB1ENR_USART2EN  (1UL << 17)
+#define RCC_APB1ENR_I2C1EN    (1UL << 21)
+
+#define RCC_APB2ENR_SYSCFGEN  (1UL << 14)
+
+// structs for regs
 typedef struct {
-    __IO uint32_t CR;         /* 0x00: Clock control register */
-    __IO uint32_t PLLCFGR;    /* 0x04: PLL configuration register */
-    __IO uint32_t CFGR;       /* 0x08: Clock configuration register */
-    __IO uint32_t CIR;        /* 0x0C: Clock interrupt register */
-    __IO uint32_t AHB1RSTR;   /* 0x10: AHB1 peripheral reset register */
-    __IO uint32_t AHB2RSTR;   /* 0x14: AHB2 peripheral reset register */
+    __IO uint32_t CR;         
+    __IO uint32_t PLLCFGR;    
+    __IO uint32_t CFGR;       
+    __IO uint32_t CIR;        
+    __IO uint32_t AHB1RSTR;   
+    __IO uint32_t AHB2RSTR;   
     uint32_t      RESERVED0[2];
-    __IO uint32_t APB1RSTR;   /* 0x20: APB1 peripheral reset register */
-    __IO uint32_t APB2RSTR;   /* 0x24: APB2 peripheral reset register */
+    __IO uint32_t APB1RSTR;   
+    __IO uint32_t APB2RSTR;   
     uint32_t      RESERVED1[2];
-    __IO uint32_t AHB1ENR;    /* 0x30: AHB1 peripheral clock enable register */
-    __IO uint32_t AHB2ENR;    /* 0x34: AHB2 peripheral clock enable register */
+    __IO uint32_t AHB1ENR;    
+    __IO uint32_t AHB2ENR;    
     uint32_t      RESERVED2[2];
-    __IO uint32_t APB1ENR;    /* 0x40: APB1 peripheral clock enable register */
-    __IO uint32_t APB2ENR;    /* 0x44: APB2 peripheral clock enable register */
+    __IO uint32_t APB1ENR;    
+    __IO uint32_t APB2ENR;    
 } RCC_RegDef_t;
 
 typedef struct {
-    __IO uint32_t MODER;      /* 0x00: Mode register */
-    __IO uint32_t OTYPER;     /* 0x04: Output type register */
-    __IO uint32_t OSPEEDR;    /* 0x08: Output speed register */
-    __IO uint32_t PUPDR;      /* 0x0C: Pull-up/pull-down register */
-    __IO uint32_t IDR;        /* 0x10: Input data register */
-    __IO uint32_t ODR;        /* 0x14: Output data register */
-    __IO uint32_t BSRR;       /* 0x18: Bit set/reset register */
-    __IO uint32_t LCKR;       /* 0x1C: Configuration lock register */
-    __IO uint32_t AFR[2];     /* 0x20: AFR[0] = AFRL, 0x24: AFR[1] = AFRH */
+    __IO uint32_t MODER;      
+    __IO uint32_t OTYPER;     
+    __IO uint32_t OSPEEDR;    
+    __IO uint32_t PUPDR;      
+    __IO uint32_t IDR;        
+    __IO uint32_t ODR;        
+    __IO uint32_t BSRR;       
+    __IO uint32_t LCKR;       
+    __IO uint32_t AFR[2];     // AFR[0] = AFRL, AFR[1] = AFRH
 } GPIO_RegDef_t;
 
-/* ============================================================================
- * 4. Peripheral Instances
- * ========================================================================== */
+// pointers
 #define RCC                   ((RCC_RegDef_t *)RCC_BASE)
 #define GPIOA                 ((GPIO_RegDef_t *)GPIOA_BASE)
 #define GPIOB                 ((GPIO_RegDef_t *)GPIOB_BASE)
 #define GPIOC                 ((GPIO_RegDef_t *)GPIOC_BASE)
 
-/* ============================================================================
- * 5. RCC Clock Enable Bit Positions
- * ========================================================================== */
-/* AHB1ENR */
-#define RCC_AHB1ENR_GPIOAEN   (1UL << 0)
-#define RCC_AHB1ENR_GPIOBEN   (1UL << 1)
-#define RCC_AHB1ENR_GPIOCEN   (1UL << 2)
-
-/* APB1ENR */
-#define RCC_APB1ENR_TIM2EN    (1UL << 0)
-#define RCC_APB1ENR_USART2EN  (1UL << 17)
-#define RCC_APB1ENR_I2C1EN    (1UL << 21)
-
-/* APB2ENR */
-#define RCC_APB2ENR_SYSCFGEN  (1UL << 14)
-
-#endif /* STM32F401_REGS_H */
+#endif // STM32F401_REGS_H

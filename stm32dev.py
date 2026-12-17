@@ -4,7 +4,7 @@
 
 #include <stdint.h>
 
-// basic types / macros - don't touch
+// basic types / macros 
 #define __IO volatile
 
 typedef enum {

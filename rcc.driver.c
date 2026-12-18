@@ -1,4 +1,7 @@
 #include "rcc_driver.h"
+#ifndef SRC_RCC_DRIVER_C_
+#define SRC_RCC_DRIVER_C_
+
 
 Status_t RCC_ResetPeriph(RCC_Periph_t p)
 {

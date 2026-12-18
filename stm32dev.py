@@ -93,4 +93,4 @@ typedef struct {
 #define GPIOB                 ((GPIO_RegDef_t *)GPIOB_BASE)
 #define GPIOC                 ((GPIO_RegDef_t *)GPIOC_BASE)
 
-#endif // STM32F401_REGS_H
+#endif /* INC_STM32F401XX_H_ */

@@ -5,7 +5,7 @@
  *      Author: Bhadrunath
  */
 
-#ifndef INC_USART_DRIVER_H_
+
 #define INC_USART_DRIVER_H_
 
 #ifndef USART_DRIVER_H
@@ -13,7 +13,7 @@
 
 #include "stm32f401xx.h"
 
-#define USART2_RX_BUF_SIZE    64U          // Must be a power of 2 
+#define USART2_RX_BUF_SIZE    64U       
 #define USART2_RX_BUF_MASK    (USART2_RX_BUF_SIZE - 1U)
 #define USART2_TX_TIMEOUT     50000UL
 

@@ -17,7 +17,7 @@ Status_t GPIO_Init(GPIO_RegDef_t *port, const GPIO_Config_t *cfg) {
     // 3. Configure Output Speed
     MODIFY_REG(port->OSPEEDR, (0x3UL << (pin * 2U)), ((uint32_t)cfg->speed << (pin * 2U)));
 
-    // 4. Configure Pull-Up / Pull-Down (2 bits per pin) */
+    // 4. Configure Pull-Up / Pull-Down (2 bits per pin) 
     MODIFY_REG(port->PUPDR, (0x3UL << (pin * 2U)), ((uint32_t)cfg->pupd << (pin * 2U)));
 
     // 5. Configure Alternate Function

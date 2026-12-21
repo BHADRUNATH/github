@@ -197,6 +197,26 @@ typedef struct {
 #define RCC_CSR               (*(__IO uint32_t *)(RCC_BASE + 0x74UL))
 #define RCC_CSR_RMVF          (1UL << 24)  // Remove Reset Flags 
 #define RCC_CSR_IWDGRSTF      (1UL << 29)  // Independent Watchdog Reset Flag 
+typedef struct {
+    __IO uint32_t MEMRMP;     // 0x00: Memory remap register 
+    __IO uint32_t PMC;        // 0x04: Peripheral mode configuration register 
+    __IO uint32_t EXTICR[4];  // 0x08-0x14: External interrupt config registers 1-4 
+} SYSCFG_RegDef_t;
+
+typedef struct {
+    __IO uint32_t IMR;        // 0x00: Interrupt mask register 
+    __IO uint32_t EMR;        // 0x04: Event mask register 
+    __IO uint32_t RTSR;       // 0x08: Rising trigger selection register 
+    __IO uint32_t FTSR;       // 0x0C: Falling trigger selection register 
+    __IO uint32_t SWIER;      // 0x10: Software interrupt event register 
+    __IO uint32_t PR;         // 0x14: Pending register 
+} EXTI_RegDef_t;
+
+#define SYSCFG                ((SYSCFG_RegDef_t *)SYSCFG_BASE)
+#define EXTI                  ((EXTI_RegDef_t *)EXTI_BASE)
+
+#define EXTI0_IRQn            6U
+#define EXTI_LINE0            (1UL << 0)
 
 
 #endif /* INC_STM32F401XX_H_ */

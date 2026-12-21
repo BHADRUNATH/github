@@ -1,7 +1,7 @@
 #ifndef RCC_DRIVER_H
 #define RCC_DRIVER_H
 
-#include "stm32f401_regs.h"
+#include "stm32f401xx.h"
 
 typedef enum {
     RCC_PERIPH_GPIOA = 0,

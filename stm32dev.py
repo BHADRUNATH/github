@@ -151,9 +151,52 @@ typedef struct
 #define USART_CR1_UE          (1UL << 13)  // USART Enable 
 
 // Cortex-M4 NVIC Interrupt Set-Enable Registers 
-#define NVIC_ISER0            (*(__IO uint32_t *)0xE000E100UL) // IRQs 0..31 
-#define NVIC_ISER1            (*(__IO uint32_t *)0xE000E104UL) // IRQs 32..63 
+#define NVIC_ISER0            (*(__IO uint32_t *)0xE000E100UL) 
+#define NVIC_ISER1            (*(__IO uint32_t *)0xE000E104UL) 
 #define USART2_IRQn           38U
+typedef struct {
+    __IO uint32_t CR1;        // 0x00: Control register 1 
+    __IO uint32_t CR2;        // 0x04: Control register 2 
+    __IO uint32_t SMCR;       // 0x08: Slave mode control register 
+    __IO uint32_t DIER;       // 0x0C: DMA/Interrupt enable register 
+    __IO uint32_t SR;         // 0x10: Status register 
+    __IO uint32_t EGR;        // 0x14: Event generation register 
+    __IO uint32_t CCMR1;      // 0x18: Capture/compare mode register 1 
+    __IO uint32_t CCMR2;      // 0x1C: Capture/compare mode register 2 
+    __IO uint32_t CCER;       // 0x20: Capture/compare enable register 
+    __IO uint32_t CNT;        // 0x24: Counter 
+    __IO uint32_t PSC;        // 0x28: Prescaler 
+    __IO uint32_t ARR;        // 0x2C: Auto-reload register 
+} TIM_RegDef_t;
+
+typedef struct {
+    __IO uint32_t KR;         // 0x00: Key register 
+    __IO uint32_t PR;         // 0x04: Prescaler register 
+    __IO uint32_t RLR;        // 0x08: Reload register 
+    __IO uint32_t SR;         // 0x0C: Status register 
+} IWDG_RegDef_t;
+
+#define TIM2                  ((TIM_RegDef_t *)TIM2_BASE)
+#define IWDG                  ((IWDG_RegDef_t *)IWDG_BASE)
+
+// TIM2 Bits & IRQ 
+#define TIM_CR1_CEN           (1UL << 0)   // Counter Enable 
+#define TIM_DIER_UIE          (1UL << 0)   // Update Interrupt Enable 
+#define TIM_SR_UIF            (1UL << 0)   // Update Interrupt Flag 
+#define TIM_EGR_UG            (1UL << 0)   // Update Generation 
+#define TIM2_IRQn             28U
+
+// IWDG Keys & Status Bits 
+#define IWDG_KEY_RELOAD       0xAAAAUL
+#define IWDG_KEY_ENABLE       0xCCCCUL
+#define IWDG_KEY_WRITE_ACCESS 0x5555UL
+#define IWDG_SR_PVU           (1UL << 0)   // Prescaler Value Update 
+#define IWDG_SR_RVU           (1UL << 1)   // Reload Value Update 
+
+// RCC Control & Status Register (for Watchdog Reset detection) 
+#define RCC_CSR               (*(__IO uint32_t *)(RCC_BASE + 0x74UL))
+#define RCC_CSR_RMVF          (1UL << 24)  // Remove Reset Flags 
+#define RCC_CSR_IWDGRSTF      (1UL << 29)  // Independent Watchdog Reset Flag 
 
 
 #endif /* INC_STM32F401XX_H_ */

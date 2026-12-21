@@ -18,7 +18,7 @@ Status_t RCC_EnableClock(RCC_Periph_t periph) {
         default:                return STATUS_INVALID_PARAM;
     }
 
-    /* Dummy read to ensure clock is active before peripheral access (Errata/RM) */
+   
     volatile uint32_t dummy = RCC->AHB1ENR;
     (void)dummy;
 

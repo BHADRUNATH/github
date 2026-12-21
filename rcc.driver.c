@@ -1,5 +1,11 @@
-#include "rcc_driver.h"
+/*
+ * rcc.driver.c
+ *
+ *  Created on: 21-Dec-2026
+ *      Author: Bhadrunath
+ */
 
+#include "../inc/rcc_driver.h"
 Status_t RCC_EnableClock(RCC_Periph_t periph) {
     switch (periph) {
         case RCC_PERIPH_GPIOA:  SET_BIT(RCC->AHB1ENR, RCC_AHB1ENR_GPIOAEN);  break;
@@ -52,3 +58,4 @@ Status_t RCC_ResetPeriph(RCC_Periph_t periph) {
     }
     return STATUS_OK;
 }
+

@@ -1,7 +1,7 @@
 #ifndef INC_I2C_DRIVER_C_
 #define INC_I2C_DRIVER_C_
 
-#include "stm32f401_regs.h"
+#include "stm32f401xx.h"
 
 
 #define I2C1_PCLK1_MHZ        16U
